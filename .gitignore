@@ -1,0 +1,6 @@
+# Dibuat otomatis saat build (node scripts/build-catalog.mjs)
+data/cards.json
+.DS_Store
+node_modules/
+dist/
+git-assistant-ssh.bat

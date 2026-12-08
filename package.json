@@ -1,0 +1,9 @@
+{
+  "name": "digta-card",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs",
+    "deploy": "npm run build && npx wrangler deploy"
+  }
+}

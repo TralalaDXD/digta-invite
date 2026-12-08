@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 280" width="1360" height="280">
+<defs>
+<linearGradient id="hd_topFold" x1="0%" y1="0%" x2="100%" y2="80%">
+  <stop offset="0%" stop-color="#9A38FF"/>
+  <stop offset="55%" stop-color="#8A2BE2"/>
+  <stop offset="100%" stop-color="#A855F7"/>
+</linearGradient>
+<linearGradient id="hd_innerCurve" x1="20%" y1="0%" x2="90%" y2="90%">
+  <stop offset="0%" stop-color="#6D12E8"/>
+  <stop offset="60%" stop-color="#5308C4"/>
+  <stop offset="100%" stop-color="#6914E0"/>
+</linearGradient>
+<linearGradient id="hd_leftStem" x1="0%" y1="0%" x2="0%" y2="100%">
+  <stop offset="0%" stop-color="#761BF2"/>
+  <stop offset="100%" stop-color="#4505A8"/>
+</linearGradient>
+<linearGradient id="hd_bottomRibbon" x1="0%" y1="90%" x2="90%" y2="10%">
+  <stop offset="0%" stop-color="#A64DFF"/>
+  <stop offset="25%" stop-color="#8828FF"/>
+  <stop offset="100%" stop-color="#5D0CE0"/>
+</linearGradient>
+<linearGradient id="hd_pixelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#9B3BFF"/>
+  <stop offset="100%" stop-color="#6A11EB"/>
+</linearGradient>
+<linearGradient id="hd_taGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#A78BFA"/>
+  <stop offset="50%" stop-color="#7C3AED"/>
+  <stop offset="100%" stop-color="#5B21B6"/>
+</linearGradient>
+<linearGradient id="hd_goldElegant" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#FBF3D5"/>
+  <stop offset="32%" stop-color="#E6C27A"/>
+  <stop offset="68%" stop-color="#C59B4B"/>
+  <stop offset="100%" stop-color="#9A722C"/>
+</linearGradient>
+<linearGradient id="hd_goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#FFF9E2"/>
+  <stop offset="50%" stop-color="#DFB86A"/>
+  <stop offset="100%" stop-color="#B88B3B"/>
+</linearGradient>
+</defs>
+
+<!-- Mark ikon -->
+<g transform="translate(40,42) scale(0.86)">
+  <g transform="translate(-115,-68)">
+    <rect x="115" y="96" width="23" height="23" rx="5" fill="url(#hd_pixelGrad)"/>
+    <rect x="152" y="110" width="28" height="28" rx="6" fill="url(#hd_pixelGrad)"/>
+    <rect x="131" y="142" width="24" height="24" rx="5" fill="url(#hd_pixelGrad)"/>
+    <path d="M 182 158 C 182 151, 187 146, 194 146 L 216 146 C 223 146, 228 151, 228 158 L 228 286 L 182 286 Z" fill="url(#hd_leftStem)"/>
+    <path d="M 225 125 L 305 125 C 350 125, 380 155, 380 202 L 332 215 C 325 170, 275 135, 225 125 Z" fill="url(#hd_innerCurve)"/>
+    <path d="M 182 284 C 182 292, 188 296, 198 296 L 280 296 C 345 296, 382 250, 382 195 C 382 175, 375 160, 365 150 C 355 168, 330 192, 295 212 C 250 238, 198 258, 182 284 Z" fill="url(#hd_bottomRibbon)"/>
+    <path d="M 182 82 C 182 73, 188 68, 197 68 L 282 68 C 348 68, 382 115, 382 178 C 382 186, 381 193, 380 198 C 374 162, 342 125, 275 125 L 212 125 C 192 125, 182 112, 182 94 Z" fill="url(#hd_topFold)"/>
+  </g>
+</g>
+
+<!-- Garis pemisah -->
+<line x1="315" y1="52" x2="315" y2="228" stroke="#E9E5F0" stroke-width="5" stroke-linecap="round"/>
+
+<!-- Vektor DIGTA -->
+<g transform="translate(360,88) scale(1.05)">
+  <g fill="#00000">
+    <path fill-rule="evenodd" d="M 0 6 C 0 2.7 2.7 0 6 0 L 42 0 C 72 0 90 19 90 50 C 90 81 72 100 42 100 L 6 100 C 2.7 100 0 97.3 0 94 Z M 21 19 L 21 81 L 41 81 C 59 81 69 69 69 50 C 69 31 59 19 41 19 Z"/>
+    <rect x="108" y="0" width="21" height="100" rx="5"/>
+    <path d="M 197 0 C 215 0 229 7 237 18 C 239 21 238 24 235 26 L 224 33 C 221 35 218 34 216 31 C 211 23 204 19 196 19 C 178 19 167 31 167 50 C 167 69 178 81 196 81 C 210 81 219 74 221 62 L 198 62 C 195 62 193 60 193 57 L 193 48 C 193 45 195 43 198 43 L 236 43 C 239 43 241 45 241 48 L 241 55 C 241 83 223 100 196 100 C 165 100 146 80 146 50 C 146 20 165 0 197 0 Z"/>
+  </g>
+  <g fill="url(#hd_taGrad)">
+    <path d="M 255 5 C 255 2.2 257.2 0 260 0 L 334 0 C 336.8 0 339 2.2 339 5 L 339 14 C 339 16.8 336.8 19 334 19 L 307.5 19 L 307.5 95 C 307.5 97.8 305.3 100 302.5 100 L 291.5 100 C 288.7 100 286.5 97.8 286.5 95 L 286.5 19 L 260 19 C 257.2 19 255 16.8 255 14 Z"/>
+    <path fill-rule="evenodd" d="M 380 4 C 381.2 1.5 383.5 0 386.2 0 L 398.8 0 C 401.5 0 403.8 1.5 405 4 L 444 93 C 445.5 96.5 443 100 439.2 100 L 427 100 C 424.3 100 421.9 98.4 420.9 95.9 L 413.5 78 L 371.5 78 L 364.1 95.9 C 363.1 98.4 360.7 100 358 100 L 345.8 100 C 342 100 339.5 96.5 341 93 Z M 392.5 24 L 378.5 60 L 406.5 60 Z"/>
+  </g>
+</g>
+
+<!-- Vektor CARD warna emas elegan (dengan jarak spasi lega setelah DIGTA) -->
+<g transform="translate(888,88) scale(1.05)" fill="url(#hd_goldElegant)" stroke="url(#hd_goldRim)" stroke-width="0.9" stroke-linejoin="round">
+  <path d="M 56 0 C 74 0 88 7 96 18 C 98 21 97 24 94 26 L 83 33 C 80 35 77 34 75 31 C 70 23 63 19 55 19 C 37 19 26 31 26 50 C 26 69 37 81 55 81 C 63 81 70 77 75 69 C 77 66 80 65 83 67 L 94 74 C 97 76 98 79 96 82 C 88 93 74 100 56 100 C 24 100 5 80 5 50 C 5 20 24 0 56 0 Z"/>
+  <path fill-rule="evenodd" d="M 152 4 C 153.2 1.5 155.5 0 158.2 0 L 170.8 0 C 173.5 0 175.8 1.5 177 4 L 216 93 C 217.5 96.5 215 100 211.2 100 L 199 100 C 196.3 100 193.9 98.4 192.9 95.9 L 185.5 78 L 143.5 78 L 136.1 95.9 C 135.1 98.4 132.7 100 130 100 L 117.8 100 C 114 100 111.5 96.5 113 93 Z M 164.5 24 L 150.5 60 L 178.5 60 Z"/>
+  <path fill-rule="evenodd" d="M 234 6 C 234 2.7 236.7 0 240 0 L 282 0 C 304 0 318 12 318 31 C 318 45 309 55 295 58 L 319 92 C 321.2 95.2 318.9 100 315 100 L 299 100 C 296.4 100 294 98.7 292.6 96.5 L 271 62 L 255 62 L 255 94 C 255 97.3 252.3 100 249 100 L 240 100 C 236.7 100 234 97.3 234 94 Z M 255 19 L 255 44 L 280 44 C 290 44 296 39 296 31.5 C 296 24 290 19 280 19 Z"/>
+  <path fill-rule="evenodd" d="M 336 6 C 336 2.7 338.7 0 342 0 L 378 0 C 408 0 426 19 426 50 C 426 81 408 100 378 100 L 342 100 C 338.7 100 336 97.3 336 94 Z M 357 19 L 357 81 L 377 81 C 395 81 405 69 405 50 C 405 31 395 19 377 19 Z"/>
+</g>
+</svg>

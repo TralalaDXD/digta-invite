@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280">
+  <defs>
+    <linearGradient id="hd_topFold" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#9A38FF"/>
+      <stop offset="55%" stop-color="#8A2BE2"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="hd_innerCurve" x1="20%" y1="0%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#6D12E8"/>
+      <stop offset="60%" stop-color="#5308C4"/>
+      <stop offset="100%" stop-color="#6914E0"/>
+    </linearGradient>
+    <linearGradient id="hd_leftStem" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#761BF2"/>
+      <stop offset="100%" stop-color="#4505A8"/>
+    </linearGradient>
+    <linearGradient id="hd_bottomRibbon" x1="0%" y1="90%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#A64DFF"/>
+      <stop offset="25%" stop-color="#8828FF"/>
+      <stop offset="100%" stop-color="#5D0CE0"/>
+    </linearGradient>
+    <linearGradient id="hd_pixelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9B3BFF"/>
+      <stop offset="100%" stop-color="#6A11EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="276" height="276" rx="64" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
+  <g transform="translate(38.5,53.5) scale(0.76)">
+    <g transform="translate(-115,-68)">
+      <rect x="115" y="96" width="23" height="23" rx="5" fill="url(#hd_pixelGrad)"/>
+      <rect x="152" y="110" width="28" height="28" rx="6" fill="url(#hd_pixelGrad)"/>
+      <rect x="131" y="142" width="24" height="24" rx="5" fill="url(#hd_pixelGrad)"/>
+      <path d="M 182 158 C 182 151, 187 146, 194 146 L 216 146 C 223 146, 228 151, 228 158 L 228 286 L 182 286 Z" fill="url(#hd_leftStem)"/>
+      <path d="M 225 125 L 305 125 C 350 125, 380 155, 380 202 L 332 215 C 325 170, 275 135, 225 125 Z" fill="url(#hd_innerCurve)"/>
+      <path d="M 182 284 C 182 292, 188 296, 198 296 L 280 296 C 345 296, 382 250, 382 195 C 382 175, 375 160, 365 150 C 355 168, 330 192, 295 212 C 250 238, 198 258, 182 284 Z" fill="url(#hd_bottomRibbon)"/>
+      <path d="M 182 82 C 182 73, 188 68, 197 68 L 282 68 C 348 68, 382 115, 382 178 C 382 186, 381 193, 380 198 C 374 162, 342 125, 275 125 L 212 125 C 192 125, 182 112, 182 94 Z" fill="url(#hd_topFold)"/>
+    </g>
+  </g>
+</svg>
