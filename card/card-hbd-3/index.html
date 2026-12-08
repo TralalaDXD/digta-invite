@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinyl Edition 30 — Wita Kumalasari</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Lora:ital,wght@0,400;1,400&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1c1310;
+    color: #f5ebe0;
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .player-wrap {
+    width: 100%;
+    max-width: 440px;
+    background: #2b1d18;
+    border: 1px solid rgba(213, 163, 130, 0.35);
+    border-radius: 22px;
+    padding: 28px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    text-align: center;
+  }
+  .label-top {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #d5a382;
+    margin-bottom: 14px;
+  }
+  .vinyl-disc {
+    transform-origin: 150px 140px;
+  }
+  .spinning {
+    animation: spin 6s linear infinite;
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .tonearm {
+    transform-origin: 265px 55px;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tonearm.engaged {
+    transform: rotate(22deg);
+  }
+  .tap-hint {
+    font-size: 12.5px;
+    color: #e3d5ca;
+    margin: 12px 0 4px;
+    cursor: pointer;
+  }
+  .liner-notes {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 1s ease;
+    text-align: left;
+    margin-top: 0;
+  }
+  .liner-notes.open {
+    max-height: 520px;
+    opacity: 1;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(213, 163, 130, 0.4);
+  }
+  .liner-notes h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #e6b89c;
+    margin-bottom: 12px;
+  }
+  .liner-notes p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #f5ebe0;
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+<audio id="bgMusic" src="./audio/lagu-spesial.mp3" loop preload="auto"></audio>
+
+<div class="player-wrap">
+  <div class="label-top">Special Pressing · Side A (30 RPM)</div>
+  <svg width="310" height="260" viewBox="0 0 310 260" style="cursor:pointer; max-width:100%;" onclick="togglePlay()">
+    <!-- Turntable Deck -->
+    <rect x="10" y="10" width="290" height="240" rx="16" fill="#3c2922" stroke="#d5a382" stroke-width="1.2"/>
+    <!-- Vinyl Record -->
+    <g id="vinyl" class="vinyl-disc">
+      <circle cx="150" cy="140" r="95" fill="#111111"/>
+      <circle cx="150" cy="140" r="78" fill="none" stroke="#242424" stroke-width="1"/>
+      <circle cx="150" cy="140" r="60" fill="none" stroke="#242424" stroke-width="1"/>
+      <circle cx="150" cy="140" r="44" fill="none" stroke="#242424" stroke-width="1"/>
+      <circle cx="150" cy="140" r="34" fill="#d5a382"/>
+      <text x="150" y="128" text-anchor="middle" fill="#231915" font-family="Playfair Display, serif" font-size="8.5" font-weight="bold">WITA KUMALASARI</text>
+      <text x="150" y="158" text-anchor="middle" fill="#231915" font-family="Playfair Display, serif" font-size="9" font-weight="bold">CHAPTER 30</text>
+      <circle cx="150" cy="140" r="5" fill="#1c1310"/>
+    </g>
+    <!-- Tonearm -->
+    <g id="arm" class="tonearm">
+      <circle cx="265" cy="55" r="14" fill="#d5a382"/>
+      <line x1="265" y1="55" x2="265" y2="175" stroke="#f5ebe0" stroke-width="4" stroke-linecap="round"/>
+      <rect x="259" y="172" width="12" height="18" rx="2" fill="#d5a382"/>
+    </g>
+  </svg>
+  <div id="hintText" class="tap-hint" onclick="togglePlay()">▶ Ketuk piringan hitam untuk memutar lagu & membuka surat</div>
+
+  <div id="notes" class="liner-notes">
+    <h2>Untuk Wita Kumalasari, di Usia 30</h2>
+    <p>Jika hidup adalah sebuah album lagu, maka 29 trek sebelumnya telah mengantarkanmu pada melodi terindah di trek ke-30 ini—lebih tenang, lebih dalam, dan penuh makna.</p>
+    <p>Selamat merayakan setiap hal baik yang telah kamu capai, dan selamat menyambut tahun-tahun penuh kebahagiaan di depan. Aku selalu bangga berjalan di sisimu.</p>
+  </div>
+</div>
+
+<script>
+  let playing = false;
+  const audio = document.getElementById('bgMusic');
+  const vinyl = document.getElementById('vinyl');
+  const arm = document.getElementById('arm');
+  const notes = document.getElementById('notes');
+  const hint = document.getElementById('hintText');
+
+  function togglePlay() {
+    playing = !playing;
+    if (playing) {
+      arm.classList.add('engaged');
+      setTimeout(() => vinyl.classList.add('spinning'), 450);
+      notes.classList.add('open');
+      audio.play().catch(() => {});
+      hint.textContent = '❚❚ Sedang memutar — ketuk untuk jeda';
+    } else {
+      vinyl.classList.remove('spinning');
+      arm.classList.remove('engaged');
+      audio.pause();
+      hint.textContent = '▶ Terjeda — ketuk untuk melanjutkan';
+    }
+  }
+</script>
+</body>
+</html>

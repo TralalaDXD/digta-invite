@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constellation of 30 — Wita Kumalasari</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(180deg, #060914 0%, #111b36 100%);
+    color: #eef2ff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 20px;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 18px;
+    z-index: 2;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    color: #ffd166;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .sky-box {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(13, 21, 45, 0.72);
+    border: 1px solid rgba(255, 209, 102, 0.25);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    backdrop-filter: blur(8px);
+  }
+  svg#skyCanvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .star-node {
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+  .star-node:hover { transform: scale(1.25); }
+  .pulse-ring {
+    animation: pulse 1.8s infinite;
+    transform-origin: center;
+  }
+  @keyframes pulse {
+    0% { opacity: 0.9; r: 8; }
+    100% { opacity: 0; r: 22; }
+  }
+  .status-text {
+    text-align: center;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 10px;
+  }
+  .message-modal {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 209, 102, 0.25);
+    animation: reveal 0.9s ease forwards;
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .message-modal h2 {
+    font-family: 'Cinzel', serif;
+    color: #ffd166;
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+  .message-modal p {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+  }
+  .wish-btn {
+    margin-top: 8px;
+    background: linear-gradient(135deg, #ffd166, #f4a261);
+    color: #0b1124;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .lantern {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 6s ease-in forwards;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) scale(0.7); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<audio id="bgMusic" src="./audio/lagu-spesial.mp3" loop preload="auto"></audio>
+
+<div class="header">
+  <div class="kicker">27 Tahun Cahaya · Menuju Bab 30</div>
+  <h1>Wita Kumalasari</h1>
+</div>
+
+<div class="sky-box">
+  <svg id="skyCanvas" viewBox="0 0 360 230">
+    <!-- Background tiny stars -->
+    <circle cx="30" cy="30" r="1.2" fill="#fff" opacity="0.5"/>
+    <circle cx="320" cy="40" r="1.5" fill="#fff" opacity="0.6"/>
+    <circle cx="180" cy="25" r="1.2" fill="#ffd166" opacity="0.7"/>
+    <circle cx="50" cy="190" r="1.3" fill="#fff" opacity="0.4"/>
+    <circle cx="330" cy="185" r="1.4" fill="#fff" opacity="0.5"/>
+
+    <!-- Lines container -->
+    <g id="constellationLines" stroke="#ffd166" stroke-width="2" stroke-linecap="round"></g>
+    <!-- Interactive Stars -->
+    <g id="starsGroup"></g>
+  </svg>
+
+  <div id="statusText" class="status-text">Ketuk bintang yang berkedip satu per satu untuk menyatukan rasi (0/6)</div>
+
+  <div id="messageModal" class="message-modal">
+    <h2>Selamat Ulang Tahun ke-30, Wita</h2>
+    <p>Seperti bintang-bintang yang membentuk rasi indah di langit malam, setiap perjalananmu hingga hari ini telah membentuk pribadi yang begitu hangat, dewasa, dan mengagumkan.</p>
+    <p>Semoga di usia 30 ini, semesta selalu berpihak pada setiap doa yang kamu langitkan.</p>
+    <button class="wish-btn" onclick="releaseLantern()">✦ Lepaskan Lampion Harapan</button>
+  </div>
+</div>
+
+<script>
+  const points = [
+    { x: 75, y: 65 },
+    { x: 135, y: 65 },
+    { x: 110, y: 115 },
+    { x: 140, y: 165 },
+    { x: 75, y: 165 },
+    { x: 235, y: 115 }
+  ];
+  let current = 0;
+  const starsGroup = document.getElementById('starsGroup');
+  const linesGroup = document.getElementById('constellationLines');
+  const statusText = document.getElementById('statusText');
+  const audio = document.getElementById('bgMusic');
+
+  function renderStars() {
+    starsGroup.innerHTML = '';
+    points.forEach((pt, idx) => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'star-node');
+      if (idx === current) {
+        const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ring.setAttribute('cx', pt.x);
+        ring.setAttribute('cy', pt.y);
+        ring.setAttribute('r', '10');
+        ring.setAttribute('fill', 'none');
+        ring.setAttribute('stroke', '#ffd166');
+        ring.setAttribute('stroke-width', '1.5');
+        ring.setAttribute('class', 'pulse-ring');
+        g.appendChild(ring);
+      }
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', pt.x);
+      c.setAttribute('cy', pt.y);
+      c.setAttribute('r', idx < current ? '6' : '7');
+      c.setAttribute('fill', idx <= current ? '#ffd166' : '#475569');
+      g.appendChild(c);
+
+      g.addEventListener('click', () => handleStarClick(idx));
+      starsGroup.appendChild(g);
+    });
+  }
+
+  function handleStarClick(idx) {
+    if (idx !== current) return;
+    if (current === 0) {
+      audio.play().catch(() => {});
+    }
+    if (current > 0) {
+      const prev = points[current - 1];
+      const curr = points[current];
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', prev.x);
+      line.setAttribute('y1', prev.y);
+      line.setAttribute('x2', curr.x);
+      line.setAttribute('y2', curr.y);
+      linesGroup.appendChild(line);
+    }
+    current++;
+    statusText.textContent = `Bintang terhubung (${current}/${points.length})`;
+    if (current === points.length) {
+      // Draw elegant "30" glow badge on the right side
+      const badge = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      badge.setAttribute('x', '245');
+      badge.setAttribute('y', '132');
+      badge.setAttribute('text-anchor', 'middle');
+      badge.setAttribute('fill', '#ffd166');
+      badge.setAttribute('font-family', 'Cinzel, serif');
+      badge.setAttribute('font-size', '54');
+      badge.setAttribute('font-weight', 'bold');
+      badge.textContent = '30';
+      linesGroup.appendChild(badge);
+      statusText.textContent = 'Rasi Bintang ke-30 Terbentuk ✦';
+      document.getElementById('messageModal').style.display = 'block';
+    }
+    renderStars();
+  }
+
+  function releaseLantern() {
+    const l = document.createElement('div');
+    l.className = 'lantern';
+    l.style.left = (15 + Math.random() * 70) + 'vw';
+    l.innerHTML = `<svg width="28" height="36" viewBox="0 0 28 36"><rect x="4" y="4" width="20" height="26" rx="6" fill="#ffd166" opacity="0.85"/><ellipse cx="14" cy="31" rx="6" ry="2" fill="#f4a261"/></svg>`;
+    document.body.appendChild(l);
+  }
+
+  renderStars();
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art Deco 30 — Wita Kumalasari</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@400;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #041d18;
+    color: #f6ecc9;
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .deco-frame {
+    width: 100%;
+    max-width: 440px;
+    background: #082e27;
+    border: 2px solid #d4af37;
+    padding: 10px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.75);
+  }
+  .deco-inner {
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    padding: 36px 26px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .curtain {
+    position: absolute;
+    inset: 0;
+    background: #06241e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .curtain.open {
+    transform: translateY(-102%);
+  }
+  .open-btn {
+    margin-top: 20px;
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    padding: 10px 24px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 27px;
+    color: #f3e5ab;
+    margin: 12px 0;
+  }
+  p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #efe3b8;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+<audio id="bgMusic" src="./audio/lagu-spesial.mp3" loop preload="auto"></audio>
+
+<div class="deco-frame">
+  <div class="deco-inner">
+    <div id="curtain" class="curtain">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <polygon points="60,10 110,60 60,110 10,60" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <text x="60" y="68" text-anchor="middle" fill="#d4af37" font-family="Cinzel, serif" font-size="24">30</text>
+      </svg>
+      <button class="open-btn" onclick="openCurtain()">BUKA UNDANGAN KE-30</button>
+    </div>
+
+    <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:4px; color:#d4af37;">THE GOLDEN DECADE</div>
+    <h1>Wita Kumalasari</h1>
+    <p>Keanggunan sejati tidak memudar oleh waktu—ia justru semakin bersinar di usia 30.</p>
+    <p>Selamat merayakan babak paling berkelas dalam hidupmu. Semoga segala hal indah selalu menyertai setiap langkahmu.</p>
+  </div>
+</div>
+
+<script>
+  function openCurtain() {
+    document.getElementById('bgMusic').play().catch(() => {});
+    document.getElementById('curtain').classList.add('open');
+  }
+</script>
+</body>
+</html>

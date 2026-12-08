@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#041d18"/>
+  <!-- Double Art Deco Frame -->
+  <rect x="42" y="42" width="516" height="716" fill="none" stroke="#d4af37" stroke-width="3"/>
+  <rect x="60" y="60" width="480" height="680" fill="none" stroke="#d4af37" stroke-width="1"/>
+  <!-- Corner Accents -->
+  <path d="M60 110 L110 60 M490 60 L540 110 M60 690 L110 740 M490 740 L540 690" stroke="#d4af37" stroke-width="2"/>
+
+  <text x="300" y="155" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-size="15" letter-spacing="6">THE GOLDEN DECADE</text>
+
+  <!-- Central Diamond -->
+  <polygon points="300,235 430,400 300,565 170,400" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+  <polygon points="300,255 412,400 300,545 188,400" fill="none" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="300" y="418" text-anchor="middle" fill="#f3e5ab" font-family="Georgia, serif" font-size="56" font-weight="bold">30</text>
+
+  <text x="300" y="655" text-anchor="middle" fill="#f6ecc9" font-family="Georgia, serif" font-size="28">Wita Kumalasari</text>
+</svg>

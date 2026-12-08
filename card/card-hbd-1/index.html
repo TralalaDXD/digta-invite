@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 30th Chapter — Wita Kumalasari</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 50% 30%, #2d0e18 0%, #110408 100%);
+    color: #f7e9dc;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.75; }
+    85% { opacity: 0.75; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+  .stage {
+    position: relative;
+    z-index: 5;
+    width: 92%;
+    max-width: 460px;
+    text-align: center;
+  }
+  .step {
+    display: none;
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .step.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .envelope-box {
+    background: linear-gradient(145deg, #3b1320, #230912);
+    border: 1px solid rgba(212, 163, 115, 0.35);
+    border-radius: 18px;
+    padding: 44px 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    position: relative;
+  }
+  .subtitle {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #d4a373;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff3e6;
+    margin-bottom: 28px;
+  }
+  .wax-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.35s ease;
+    position: relative;
+  }
+  .wax-btn:hover { transform: scale(1.06); }
+  .hint {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(247, 233, 220, 0.65);
+    letter-spacing: 1px;
+  }
+  .flame {
+    transform-origin: center bottom;
+    animation: flicker 1.4s infinite alternate ease-in-out;
+  }
+  @keyframes flicker {
+    0% { transform: scale(1) rotate(-2deg); opacity: 0.92; }
+    100% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  }
+  .flame.out {
+    animation: blowOut 0.6s forwards ease-out;
+  }
+  @keyframes blowOut {
+    to { transform: scale(0) translateY(-20px); opacity: 0; }
+  }
+  .letter-card {
+    background: rgba(34, 10, 18, 0.92);
+    border: 1px solid rgba(212, 163, 115, 0.4);
+    border-radius: 18px;
+    padding: 36px 28px;
+    box-shadow: 0 25px 65px rgba(0,0,0,0.7);
+    text-align: left;
+  }
+  .letter-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: #e5b887;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .letter-card p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #f3e2d3;
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+  .signature {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(212, 163, 115, 0.25);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #e5b887;
+  }
+  .audio-pill {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 20;
+    background: rgba(35, 9, 18, 0.85);
+    border: 1px solid rgba(212, 163, 115, 0.4);
+    color: #e5b887;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<!-- Ganti src dengan URL file audio di hosting kamu -->
+<audio id="bgMusic" src="./audio/lagu-spesial.mp3" loop preload="auto"></audio>
+<button id="audioToggle" class="audio-pill" onclick="toggleAudio()">♪ MUSIK AKTIF</button>
+
+<div class="stage">
+  <!-- STEP 1: WAX SEAL -->
+  <div id="step1" class="step active">
+    <div class="envelope-box">
+      <div class="subtitle">Untukmu yang Istimewa</div>
+      <h1>Wita Kumalasari</h1>
+      <button class="wax-btn" onclick="openSeal()" aria-label="Buka Segel Lilin">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <defs>
+            <radialGradient id="sealGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#f0c896"/>
+              <stop offset="55%" stop-color="#b87c42"/>
+              <stop offset="100%" stop-color="#6e4119"/>
+            </radialGradient>
+          </defs>
+          <path d="M65 8 C82 6, 98 14, 110 26 C122 38, 124 56, 120 73 C116 90, 106 108, 89 116 C72 124, 52 122, 36 112 C20 102, 10 86, 10 67 C10 48, 18 30, 33 19 C44 11, 53 9, 65 8 Z" fill="url(#sealGrad)"/>
+          <circle cx="65" cy="65" r="44" fill="none" stroke="#4f2c0e" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="65" y="71" text-anchor="middle" fill="#2e1503" font-family="Cormorant Garamond, serif" font-size="24" font-weight="bold" letter-spacing="2">W·30</text>
+        </svg>
+      </button>
+      <div class="hint">Sentuh segel lilin untuk membuka bab ke-30</div>
+    </div>
+  </div>
+
+  <!-- STEP 2: CANDLE RITUAL -->
+  <div id="step2" class="step">
+    <div class="envelope-box">
+      <div class="subtitle">Make A Wish</div>
+      <h1>Selamat Ulang Tahun ke-30</h1>
+      <svg width="220" height="180" viewBox="0 0 220 180" style="cursor:pointer" onclick="blowCandles()">
+        <!-- Candles 3 & 0 -->
+        <rect x="86" y="54" width="8" height="36" rx="3" fill="#f3d5b5"/>
+        <rect x="126" y="54" width="8" height="36" rx="3" fill="#f3d5b5"/>
+        <!-- Flames -->
+        <path id="f1" class="flame" d="M90 28 C96 38, 96 48, 90 52 C84 48, 84 38, 90 28 Z" fill="#ffb703"/>
+        <path id="f2" class="flame" d="M130 28 C136 38, 136 48, 130 52 C124 48, 124 38, 130 28 Z" fill="#ffb703"/>
+        <!-- Minimalist Tier Cake -->
+        <rect x="55" y="90" width="110" height="34" rx="8" fill="#591c2e" stroke="#d4a373" stroke-width="1.5"/>
+        <rect x="40" y="124" width="140" height="38" rx="10" fill="#421220" stroke="#d4a373" stroke-width="1.5"/>
+        <text x="110" y="148" text-anchor="middle" fill="#f3d5b5" font-family="Cormorant Garamond, serif" font-size="16" letter-spacing="3">WITA · 30</text>
+      </svg>
+      <div class="hint">Pejamkan mata sejenak, panjatkan doa, lalu sentuh lilin untuk meniupnya</div>
+    </div>
+  </div>
+
+  <!-- STEP 3: LOVE LETTER -->
+  <div id="step3" class="step">
+    <div class="letter-card">
+      <div class="subtitle">Bab Baru Dimulai</div>
+      <h2>Selamat Ulang Tahun ke-30, Wita Kumalasari</h2>
+      <p>Tiga puluh bukan sekadar angka yang bertambah, melainkan bukti betapa anggunnya kamu bertumbuh melewati setiap musim kehidupan.</p>
+      <p>Di usia yang semakin matang ini, semoga hatimu selalu menemukan ketenangan, langkahmu selalu dimudahkan menuju mimpi-mimpi terbaikmu, dan senyummu tetap menjadi hal paling hangat yang pernah ada.</p>
+      <p>Terima kasih sudah menjadi dirimu yang luar biasa hari ini dan seterusnya.</p>
+      <div class="signature">Dengan penuh cinta,<br>Seseorang yang selalu mendoakanmu</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const audio = document.getElementById('bgMusic');
+  const audioBtn = document.getElementById('audioToggle');
+
+  function openSeal() {
+    audio.play().then(() => {
+      audioBtn.style.display = 'block';
+    }).catch(() => {
+      audioBtn.style.display = 'block';
+      audioBtn.textContent = '♪ PUTAR MUSIK';
+    });
+    document.getElementById('step1').classList.remove('active');
+    document.getElementById('step2').classList.add('active');
+  }
+
+  function blowCandles() {
+    document.getElementById('f1').classList.add('out');
+    document.getElementById('f2').classList.add('out');
+    spawnPetals();
+    setTimeout(() => {
+      document.getElementById('step2').classList.remove('active');
+      document.getElementById('step3').classList.add('active');
+    }, 850);
+  }
+
+  function toggleAudio() {
+    if (audio.paused) {
+      audio.play();
+      audioBtn.textContent = '♪ MUSIK AKTIF';
+    } else {
+      audio.pause();
+      audioBtn.textContent = '♪ MUSIK JEDA';
+    }
+  }
+
+  function spawnPetals() {
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (4 + Math.random() * 4) + 's';
+      p.style.animationDelay = (Math.random() * 2) + 's';
+      p.innerHTML = `<svg width="16" height="16" viewBox="0 0 20 20"><path d="M10 2 C15 6, 18 12, 10 18 C2 12, 5 6, 10 2 Z" fill="#d4728c" opacity="0.7"/></svg>`;
+      document.body.appendChild(p);
+    }
+  }
+</script>
+</body>
+</html>

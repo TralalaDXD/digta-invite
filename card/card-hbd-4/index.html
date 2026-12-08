@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botanical 30th — Wita Kumalasari</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=DM+Sans:wght@400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #efe6da;
+    color: #4a352c;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .linen-card {
+    width: 100%;
+    max-width: 440px;
+    background: #fbf7f2;
+    border: 1px solid #d4b8a8;
+    border-radius: 20px;
+    padding: 36px 26px;
+    box-shadow: 0 20px 50px rgba(74, 53, 44, 0.14);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .ribbon-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(251, 247, 242, 0.96);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .ribbon-overlay.untied {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.06);
+  }
+  .untie-btn {
+    background: #9e624c;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+  .bloom-path {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    transition: stroke-dashoffset 2s ease;
+  }
+  .bloomed .bloom-path {
+    stroke-dashoffset: 0;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: #7c4735;
+    margin: 10px 0 14px;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #5c4338;
+    margin-bottom: 14px;
+  }
+  .wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .wish-pill {
+    background: #f2e7dc;
+    border: 1px solid #d9beae;
+    border-radius: 12px;
+    padding: 12px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .wish-pill.revealed {
+    background: #6b705c;
+    color: #fff;
+    border-color: #6b705c;
+  }
+</style>
+</head>
+<body>
+<audio id="bgMusic" src="./audio/lagu-spesial.mp3" loop preload="auto"></audio>
+
+<div id="cardRoot" class="linen-card">
+  <!-- Ribbon Cover -->
+  <div id="ribbonCover" class="ribbon-overlay">
+    <svg width="160" height="160" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="64" fill="none" stroke="#c0856f" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M80 80 C45 45, 35 85, 80 80 C125 45, 135 85, 80 80 Z" fill="none" stroke="#9e624c" stroke-width="2.5"/>
+      <path d="M80 80 L55 120 M80 80 L105 120" stroke="#9e624c" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="80" cy="80" r="7" fill="#9e624c"/>
+    </svg>
+    <div style="font-family:'Cormorant Garamond',serif; font-size:24px; color:#7c4735;">Untuk Wita Kumalasari</div>
+    <button class="untie-btn" onclick="untieRibbon()">Lepaskan Ikatan Pita</button>
+  </div>
+
+  <!-- Botanical SVG -->
+  <svg width="140" height="110" viewBox="0 0 140 110">
+    <path class="bloom-path" d="M70 98 C70 60, 45 45, 35 25 M70 75 C90 55, 105 45, 112 22 M70 60 C55 42, 65 20, 70 12" fill="none" stroke="#6b705c" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="70" cy="14" r="7" fill="#c0856f" opacity="0.85"/>
+    <circle cx="35" cy="25" r="5" fill="#d49a89" opacity="0.85"/>
+    <circle cx="112" cy="22" r="5" fill="#d49a89" opacity="0.85"/>
+  </svg>
+
+  <div style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#9e624c;">Blooming at Thirty</div>
+  <h1>Wita Kumalasari</h1>
+  <p>Seperti bunga yang mekar paling indah pada waktunya, usia 30 adalah musim terbaikmu untuk bersinar dengan tenang dan anggun.</p>
+  <p>Sentuh tiga kelopak doa di bawah ini:</p>
+
+  <div class="wishes-grid">
+    <div class="wish-pill" onclick="revealWish(this, 'Ketenangan Hati')">Ketuk Doa 1</div>
+    <div class="wish-pill" onclick="revealWish(this, 'Kebahagiaan Utuh')">Ketuk Doa 2</div>
+    <div class="wish-pill" onclick="revealWish(this, 'Langkah Dimudahkan')">Ketuk Doa 3</div>
+  </div>
+</div>
+
+<script>
+  function untieRibbon() {
+    document.getElementById('bgMusic').play().catch(() => {});
+    document.getElementById('ribbonCover').classList.add('untied');
+    setTimeout(() => {
+      document.getElementById('cardRoot').classList.add('bloomed');
+    }, 250);
+  }
+  function revealWish(el, text) {
+    el.classList.add('revealed');
+    el.textContent = text;
+  }
+</script>
+</body>
+</html>

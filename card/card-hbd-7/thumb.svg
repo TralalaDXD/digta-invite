@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#160a11"/>
+  <rect x="38" y="38" width="524" height="724" rx="26" fill="#210f19" stroke="#f472b6" stroke-opacity="0.3" stroke-width="1.5"/>
+
+  <text x="300" y="150" text-anchor="middle" fill="#f9a8d4" font-family="Georgia, serif" font-size="15" letter-spacing="5">SENTUHAN DOA · KE-30</text>
+  <text x="300" y="200" text-anchor="middle" fill="#fdf2f8" font-family="Georgia, serif" font-size="34">Wita Kumalasari</text>
+
+  <!-- Biometric Progress Ring -->
+  <circle cx="300" cy="410" r="120" fill="none" stroke="#f472b6" stroke-opacity="0.2" stroke-width="8"/>
+  <circle cx="300" cy="410" r="120" fill="none" stroke="#f472b6" stroke-width="8" stroke-dasharray="520 754" stroke-linecap="round" transform="rotate(-90 300 410)"/>
+  <circle cx="300" cy="410" r="95" fill="none" stroke="#f9a8d4" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- Heart Icon -->
+  <path d="M300 455 C255 420, 240 380, 270 362 C286 352, 300 368, 300 368 C300 368, 314 352, 330 362 C360 380, 345 420, 300 455 Z" fill="#f472b6"/>
+
+  <text x="300" y="635" text-anchor="middle" fill="#fbcfe8" font-family="Georgia, serif" font-size="15" letter-spacing="4">HOLD TO UNLOCK · 30</text>
+</svg>

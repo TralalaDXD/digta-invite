@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#f5ede3"/>
+  <rect x="40" y="40" width="520" height="720" rx="24" fill="#fbf7f2" stroke="#b07d67" stroke-width="2"/>
+
+  <!-- Vertical & Horizontal Silk Ribbons -->
+  <rect x="286" y="40" width="28" height="720" fill="#c88a74" opacity="0.42"/>
+  <rect x="40" y="386" width="520" height="28" fill="#c88a74" opacity="0.42"/>
+
+  <!-- Botanical Wreath Centerpiece -->
+  <circle cx="300" cy="400" r="105" fill="#fbf7f2" stroke="#6b705c" stroke-width="2.5"/>
+  <circle cx="300" cy="400" r="92" fill="none" stroke="#6b705c" stroke-width="1" stroke-dasharray="5 4"/>
+  <!-- Fine-line Leaves -->
+  <path d="M225 340 Q200 400 225 460 M375 340 Q400 400 375 460" fill="none" stroke="#6b705c" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="225" cy="340" r="7" fill="#c88a74"/>
+  <circle cx="375" cy="340" r="7" fill="#c88a74"/>
+
+  <text x="300" y="415" text-anchor="middle" fill="#7c4735" font-family="Georgia, serif" font-size="48" font-weight="bold">30</text>
+  <text x="300" y="160" text-anchor="middle" fill="#9e624c" font-family="Georgia, serif" font-size="15" letter-spacing="5">BLOOMING AT THIRTY</text>
+  <text x="300" y="655" text-anchor="middle" fill="#7c4735" font-family="Georgia, serif" font-size="26" font-style="italic">Wita Kumalasari</text>
+</svg>

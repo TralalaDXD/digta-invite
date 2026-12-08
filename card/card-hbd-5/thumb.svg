@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="foil5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eab308"/>
+      <stop offset="50%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="#121215"/>
+  <rect x="55" y="75" width="490" height="650" rx="28" fill="#1e1e24" stroke="#eab308" stroke-width="2.5"/>
+
+  <text x="300" y="165" text-anchor="middle" fill="#fde047" font-family="Georgia, serif" font-size="16" letter-spacing="5">GOLDEN KEEPSAKE</text>
+  <text x="300" y="218" text-anchor="middle" fill="#fafafa" font-family="Georgia, serif" font-size="34">Wita Kumalasari</text>
+
+  <!-- Scratch Foil Panel -->
+  <rect x="105" y="275" width="390" height="270" rx="18" fill="url(#foil5)"/>
+  <path d="M140 390 Q230 340 300 410 T460 385" fill="none" stroke="#713f12" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+  <text x="300" y="420" text-anchor="middle" fill="#422006" font-family="Georgia, serif" font-size="20" font-weight="bold" letter-spacing="3">SCRATCH · 30TH</text>
+
+  <text x="300" y="640" text-anchor="middle" fill="#a1a1aa" font-family="sans-serif" font-size="14" letter-spacing="3">USAP LAPISAN EMAS</text>
+</svg>
